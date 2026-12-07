@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>صوّر أكلك</title>
+<meta name="description" content="صوّر أكلك واعرف السعرات والبروتين فورًا — أكل مصري وعربي.">
+<meta name="theme-color" content="#0E1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="صوّر أكلك">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1116; --card:#171C23; --card2:#1E242D; --line:#2A323D;
+  --txt:#EDF1F6; --mut:#97A3B2; --cal:#3DD68C; --pro:#F5A524;
+  --danger:#FF6B6B; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:'Cairo',-apple-system,'Segoe UI',system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  overscroll-behavior-y:contain;
+}
+button,input,select{font-family:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:30;background:rgba(14,17,22,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.hd{display:flex;align-items:center;gap:10px;height:58px}
+.hd h1{font-size:19px;font-weight:800;margin:0;flex:1}
+.logo{width:30px;height:30px;flex:none}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--card);
+  display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px;stroke:var(--txt);fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* screens */
+.screen{display:none;padding-top:18px}
+.screen.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ring */
+.ringbox{display:flex;flex-direction:column;align-items:center;margin:6px 0 18px}
+.ring{width:210px;height:210px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:15;stroke-linecap:round}
+.ring .track{stroke:var(--card2)}
+.ring .prog{stroke:var(--cal);transition:stroke-dashoffset .6s cubic-bezier(.3,1,.4,1),stroke .3s}
+.ringin{position:absolute;text-align:center;pointer-events:none}
+.ringwrap{position:relative;display:grid;place-items:center}
+.big{font-size:42px;font-weight:800;line-height:1.1;letter-spacing:-1px}
+.sub{font-size:13px;color:var(--mut);margin-top:2px}
+.left{font-size:13px;font-weight:700;color:var(--cal);margin-top:6px}
+.left.over{color:var(--danger)}
+
+/* protein bar */
+.pbar{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;
+  border:1px solid var(--line)}
+.pbar .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.pbar b{font-size:18px;font-weight:800}
+.pbar span{font-size:13px;color:var(--mut)}
+.track2{height:9px;background:var(--card2);border-radius:99px;overflow:hidden}
+.fill2{height:100%;background:var(--pro);border-radius:99px;width:0;transition:width .6s}
+
+/* list */
+.secttl{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.secttl h2{font-size:15px;font-weight:700;margin:0;color:var(--mut)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;margin-bottom:9px;display:flex;align-items:center;gap:12px}
+.item .nm{flex:1;min-width:0}
+.item .nm b{display:block;font-weight:700;font-size:15px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.item .nm span{font-size:12.5px;color:var(--mut)}
+.item .kc{text-align:center;flex:none}
+.item .kc b{display:block;font-size:16px;font-weight:800;color:var(--cal)}
+.item .kc i{font-style:normal;font-size:11px;color:var(--mut)}
+.item .pr b{color:var(--pro)}
+.del{width:32px;height:32px;border-radius:9px;background:var(--card2);flex:none;
+  display:grid;place-items:center;color:var(--mut);font-size:18px;line-height:1}
+.empty{text-align:center;color:var(--mut);padding:34px 20px;background:var(--card);
+  border:1px dashed var(--line);border-radius:var(--radius);font-size:14px}
+
+/* bottom bar */
+.bottom{position:fixed;inset:auto 0 0 0;z-index:40;
+  background:linear-gradient(to top,var(--bg) 62%,rgba(14,17,22,0));
+  padding:22px 16px calc(16px + env(safe-area-inset-bottom))}
+.bottom .wrap{display:flex;gap:10px}
+.snap{flex:1;height:58px;border-radius:17px;background:var(--cal);color:#06231A;
+  font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 10px 26px rgba(61,214,140,.26)}
+.snap:active{transform:scale(.975)}
+.snap svg{width:23px;height:23px;stroke:#06231A;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.ghost{height:58px;width:58px;border-radius:17px;background:var(--card);
+  border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.ghost svg{width:22px;height:22px;stroke:var(--txt);fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* generic */
+.btn{display:block;width:100%;height:54px;border-radius:16px;background:var(--cal);
+  color:#06231A;font-weight:800;font-size:17px}
+.btn:active{transform:scale(.985)}
+.btn.sec{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.btn.dng{background:transparent;color:var(--danger);border:1px solid var(--danger)}
+.note{background:rgba(245,165,36,.1);border:1px solid rgba(245,165,36,.35);
+  color:#FFD79A;border-radius:14px;padding:11px 14px;font-size:13.5px;
+  font-weight:600;margin-bottom:14px;display:flex;gap:9px;align-items:flex-start}
+.note svg{width:17px;height:17px;flex:none;margin-top:3px;stroke:var(--pro);fill:none;stroke-width:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px;font-weight:600}
+.inp{width:100%;height:50px;background:var(--card2);border:1px solid var(--line);
+  border-radius:13px;padding:0 14px;color:var(--txt);outline:none}
+.inp:focus{border-color:var(--cal)}
+select.inp{appearance:none}
+.hint{font-size:12.5px;color:var(--mut);margin:7px 2px 0;line-height:1.55}
+.hint a{color:var(--cal)}
+
+/* result editor */
+.ed{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;margin-bottom:11px}
+.ed .top{display:flex;gap:10px;align-items:center;margin-bottom:11px}
+.ed .top input{flex:1;background:transparent;border:0;font-weight:800;font-size:16.5px;
+  outline:none;padding:4px 0;border-bottom:1px dashed transparent}
+.ed .top input:focus{border-bottom-color:var(--line)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fld{background:var(--card2);border-radius:12px;padding:8px 10px;text-align:center}
+.fld label{font-size:11px;margin-bottom:3px}
+.fld input{width:100%;background:transparent;border:0;text-align:center;
+  font-weight:800;font-size:17px;outline:none;padding:0}
+.fld.k input{color:var(--cal)} .fld.p input{color:var(--pro)}
+.tot{display:flex;justify-content:space-around;background:var(--card2);
+  border-radius:var(--radius);padding:15px;margin:16px 0}
+.tot div{text-align:center}
+.tot b{display:block;font-size:25px;font-weight:800}
+.tot small{color:var(--mut);font-size:12px}
+.prev{width:100%;height:190px;object-fit:cover;border-radius:var(--radius);
+  margin-bottom:14px;background:var(--card2)}
+
+/* loader */
+.load{text-align:center;padding:30px 0}
+.spin{width:46px;height:46px;border:4px solid var(--card2);border-top-color:var(--cal);
+  border-radius:50%;margin:0 auto 16px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* history */
+.day{display:flex;align-items:center;gap:12px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:8px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+/* toast */
+.toast{position:fixed;left:50%;transform:translate(-50%,120px);
+  bottom:calc(112px + env(safe-area-inset-bottom));background:var(--txt);color:#0E1116;
+  font-weight:700;font-size:14.5px;padding:12px 20px;border-radius:14px;z-index:90;
+  transition:transform .3s cubic-bezier(.3,1.3,.5,1);max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:11px;
+  padding:9px 13px;font-size:13.5px;font-weight:600}
+.chip:active{border-color:var(--cal)}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<header><div class="wrap hd">
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="26" r="15" fill="none" stroke="#3DD68C" stroke-width="3"/>
+    <circle cx="24" cy="26" r="8" fill="#F5A524"/>
+  </svg>
+  <h1 id="hTitle">صوّر أكلك</h1>
+  <button class="iconbtn" id="btnHist" aria-label="الأيام السابقة">
+    <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+  </button>
+  <button class="iconbtn" id="btnSet" aria-label="الإعدادات">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.5 15H3a2 2 0 1 1 0-4h.2A1.6 1.6 0 0 0 4.3 8.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.9 4.4V4a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.3a2 2 0 1 1 0 4h-.2z"/></svg>
+  </button>
+</div></header>
+
+<main class="wrap">
+
+<!-- ===== HOME ===== -->
+<section class="screen on" id="scHome">
+  <div class="ringbox">
+    <div class="ringwrap">
+      <svg class="ring" viewBox="0 0 200 200">
+        <circle class="track" cx="100" cy="100" r="86"></circle>
+        <circle class="prog" id="ringProg" cx="100" cy="100" r="86"
+          stroke-dasharray="540.4" stroke-dashoffset="540.4"></circle>
+      </svg>
+      <div class="ringin">
+        <div class="big" id="tCal">0</div>
+        <div class="sub" id="tGoal">من 2000 سعرة</div>
+        <div class="left" id="tLeft">فاضل 2000</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pbar">
+    <div class="row"><b id="tPro">0 جم بروتين</b><span id="tProGoal">الهدف 120 جم</span></div>
+    <div class="track2"><div class="fill2" id="pFill"></div></div>
+  </div>
+
+  <div class="secttl"><h2 id="dayLbl">أكل النهاردة</h2><span class="sub" id="dayDate"></span></div>
+  <div id="todayList"></div>
+</section>
+
+<!-- ===== ANALYZING ===== -->
+<section class="screen" id="scLoad">
+  <img class="prev" id="loadImg" alt="الصورة">
+  <div class="load">
+    <div class="spin"></div>
+    <b id="loadTxt">بنحلل الصورة…</b>
+    <div class="hint" id="loadSub">ثانية واحدة، بنتعرّف على الأكل ونحسب السعرات.</div>
+  </div>
+  <button class="btn sec" id="btnCancel">إلغاء</button>
+</section>
+
+<!-- ===== RESULTS ===== -->
+<section class="screen" id="scRes">
+  <img class="prev" id="resImg" alt="صورة الأكل">
+  <div class="note">
+    <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+    <span>تقدير تقريبي، راجع الأرقام قبل الحفظ. عدّل أي رقم بلمسة.</span>
+  </div>
+  <div id="resList"></div>
+  <button class="btn sec" id="btnAddManual" style="margin-bottom:12px">+ إضافة صنف يدوي</button>
+  <div class="tot">
+    <div><b id="rCal" style="color:var(--cal)">0</b><small>سعرة</small></div>
+    <div><b id="rPro" style="color:var(--pro)">0</b><small>جم بروتين</small></div>
+  </div>
+  <button class="btn" id="btnSave">حفظ في يوم النهاردة</button>
+  <button class="btn sec" id="btnRetry" style="margin-top:10px">صورة تانية</button>
+</section>
+
+<!-- ===== MANUAL ===== -->
+<section class="screen" id="scMan">
+  <div class="card">
+    <label for="manSearch">دوّر على الأكل</label>
+    <input class="inp" id="manSearch" placeholder="فول، كشري، فراخ…" autocomplete="off">
+  </div>
+  <div class="chips" id="manChips"></div>
+  <div class="card hidden" id="manPick" style="margin-top:14px">
+    <label>الصنف</label>
+    <input class="inp" id="manName" style="margin-bottom:12px">
+    <label>الوزن بالجرام</label>
+    <input class="inp" id="manGrams" type="number" inputmode="decimal" value="150">
+    <div class="hint" id="manCalc"></div>
+  </div>
+  <button class="btn hidden" id="btnManAdd" style="margin-top:14px">إضافة</button>
+  <button class="btn sec" id="btnManBack" style="margin-top:10px">رجوع</button>
+</section>
+
+<!-- ===== HISTORY ===== -->
+<section class="screen" id="scHist">
+  <div class="secttl"><h2>آخر ١٤ يوم</h2></div>
+  <div id="histList"></div>
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between"><span class="sub">متوسط السعرات</span><b id="avgCal">0</b></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px"><span class="sub">متوسط البروتين</span><b id="avgPro">0</b></div>
+  </div>
+  <button class="btn sec" id="btnHistBack" style="margin-top:12px">رجوع</button>
+</section>
+
+<!-- ===== SETTINGS ===== -->
+<section class="screen" id="scSet">
+  <div class="card">
+    <label for="inKey">مفتاح Gemini API</label>
+    <input class="inp" id="inKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false">
+    <div style="display:flex;gap:8px;margin-top:9px">
+      <button class="btn sec" id="btnShowKey" style="height:42px;font-size:14px">إظهار</button>
+      <button class="btn sec" id="btnTestKey" style="height:42px;font-size:14px">اختبار المفتاح</button>
+    </div>
+    <div class="hint">المفتاح متخزن على موبايلك بس، مش بيتبعت لأي سيرفر غير Google.
+      اعمل مفتاح مجاني من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></div>
+  </div>
+
+  <div class="card">
+    <label for="inModel">الموديل</label>
+    <select class="inp" id="inModel">
+      <option value="gemini-2.5-flash">gemini-2.5-flash (الأفضل)</option>
+      <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (أسرع)</option>
+      <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+    </select>
+    <div class="hint">لو ظهرت رسالة إن الموديل مش متاح، جرّب اللي تحته.</div>
+  </div>
+
+  <div class="card">
+    <label for="inGoalCal">هدف السعرات اليومي</label>
+    <input class="inp" id="inGoalCal" type="number" inputmode="numeric" value="2000" style="margin-bottom:12px">
+    <label for="inGoalPro">هدف البروتين اليومي (جم)</label>
+    <input class="inp" id="inGoalPro" type="number" inputmode="numeric" value="120">
+  </div>
+
+  <div class="card hidden" id="cardInstall">
+    <b>ثبّت التطبيق على الشاشة الرئيسية</b>
+    <div class="hint" style="margin-bottom:12px">يشتغل زي أي تطبيق عادي، وبيفتح من غير نت.</div>
+    <button class="btn" id="btnInstall" style="height:46px;font-size:15px">تثبيت</button>
+  </div>
+
+  <div class="card">
+    <button class="btn sec" id="btnExport" style="height:46px;font-size:15px;margin-bottom:10px">تصدير بياناتي (JSON)</button>
+    <button class="btn dng" id="btnWipe" style="height:46px;font-size:15px">مسح كل البيانات</button>
+  </div>
+
+  <div class="hint" style="text-align:center;margin-bottom:14px">
+    صوّر أكلك — كل البيانات متخزنة على جهازك. من غير حساب ومن غير سيرفر.<br>
+    الأرقام تقدير تقريبي، راجعها قبل الحفظ.
+  </div>
+  <button class="btn sec" id="btnSetBack">رجوع</button>
+</section>
+
+</main>
+
+<div class="bottom"><div class="wrap">
+  <button class="snap" id="btnSnap">
+    <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.2-2h7l1.2 2h1.8A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>
+    صوّر أكلك
+  </button>
+  <button class="ghost" id="btnGallery" aria-label="من الاستوديو">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+  </button>
+  <button class="ghost" id="btnManual" aria-label="إضافة يدوية">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</div></div>
+
+<input type="file" id="fCam" accept="image/*" capture="environment" class="hidden">
+<input type="file" id="fGal" accept="image/*" class="hidden">
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='syf_v1';
+const R=Math.round;
+
+/* ---------- جدول الأكل المصري (لكل 100 جرام) ---------- */
+const FOODS=[
+ ['كشري',150,5],['فول مدمس',110,7],['طعمية',320,13],['عيش بلدي',250,9],
+ ['رز أبيض',130,2.7],['فراخ مشوية',165,31],['شاورما فراخ',200,19],['شاورما لحمة',250,18],
+ ['محشي ورق عنب',150,3],['محشي كرنب',130,3],['ملوخية',60,3],['مكرونة بشاميل',220,9],
+ ['بطاطس محمرة',300,3.5],['سلطة خضراء',25,1],['زبادي',60,3.5],['بيض مسلوق',155,13],
+ ['جبنة قريش',98,11],['كبدة اسكندراني',230,20],['سمك بلطي مشوي',130,26],['لحمة مشوية',250,27],
+ ['شوربة عدس',120,7],['بامية باللحمة',135,9],['فتة لحمة',240,12],['بسبوسة',350,4]
+];
+
+/* ---------- الحالة ---------- */
+const DEF={settings:{apiKey:'',model:'gemini-2.5-flash',goalCal:2000,goalPro:120},days:{}};
+let S=load(), draft=[], draftImg='';
+
+function load(){
+  try{const r=JSON.parse(localStorage.getItem(KEY));
+    if(r&&r.settings) return {settings:Object.assign({},DEF.settings,r.settings),days:r.days||{}};
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DEF));
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('مساحة التخزين ممتلئة');}}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function arDate(k){const [y,m,d]=k.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function buzz(ms){if(navigator.vibrate)navigator.vibrate(ms);}
+let tT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600);}
+
+/* ---------- التنقل ---------- */
+function go(id){
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  window.scrollTo({top:0,behavior:'instant'});
+  $('.bottom').classList.toggle('hidden',id!=='scHome');
+}
+
+/* ---------- الشاشة الرئيسية ---------- */
+function totals(list){return (list||[]).reduce((a,i)=>({c:a.c+(+i.kcal||0),p:a.p+(+i.protein||0)}),{c:0,p:0});}
+
+function renderHome(){
+  const list=S.days[today()]||[], t=totals(list);
+  const gc=+S.settings.goalCal||2000, gp=+S.settings.goalPro||120;
+  $('#tCal').textContent=R(t.c);
+  $('#tGoal').textContent='من '+gc+' سعرة';
+  const left=gc-t.c;
+  $('#tLeft').textContent = left>=0 ? 'فاضل '+R(left)+' سعرة' : 'زيادة '+R(-left)+' سعرة';
+  $('#tLeft').classList.toggle('over',left<0);
+  const C=540.4, pct=Math.min(t.c/gc,1);
+  $('#ringProg').style.strokeDashoffset=C*(1-pct);
+  $('#ringProg').style.stroke = t.c>gc ? 'var(--danger)' : (t.c>gc*0.85 ? 'var(--pro)' : 'var(--cal)');
+  $('#tPro').textContent=R(t.p)+' جم بروتين';
+  $('#tProGoal').textContent='الهدف '+gp+' جم';
+  $('#pFill').style.width=Math.min(t.p/gp*100,100)+'%';
+  $('#dayDate').textContent=arDate(today());
+
+  const box=$('#todayList');
+  if(!list.length){box.innerHTML='<div class="empty">لسه مسجلتش حاجة النهاردة.<br>دوس «صوّر أكلك» وابدأ.</div>';return;}
+  box.innerHTML=list.map(i=>`<div class="item">
+      <div class="nm"><b>${esc(i.name)}</b><span>${R(i.grams)} جم · ${i.time||''}</span></div>
+      <div class="kc"><b>${R(i.kcal)}</b><i>سعرة</i></div>
+      <div class="kc pr"><b>${R(i.protein)}</b><i>بروتين</i></div>
+      <button class="del" data-del="${i.id}" aria-label="حذف">&times;</button>
+    </div>`).join('');
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    if(!confirm('تحذف الصنف ده من يومك؟'))return;
+    S.days[today()]=S.days[today()].filter(x=>x.id!==b.dataset.del);
+    save();renderHome();buzz(15);
+  });
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---------- ضغط الصورة ---------- */
+function compress(file){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onerror=()=>rej(new Error('مش قادر أقرا الصورة'));
+    fr.onload=()=>{
+      const im=new Image();
+      im.onerror=()=>rej(new Error('الصورة تالفة'));
+      im.onload=()=>{
+        const M=1024, sc=Math.min(1,M/Math.max(im.width,im.height));
+        const cv=document.createElement('canvas');
+        cv.width=Math.round(im.width*sc); cv.height=Math.round(im.height*sc);
+        cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+        const url=cv.toDataURL('image/jpeg',0.82);
+        res({dataUrl:url,b64:url.split(',')[1](https://www.reddit.com/r/libgen/)});
+      };
+      im.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- برومبت Gemini ---------- */
+const PROMPT=`انت خبير تغذية مصري بتحلل صور الأكل.
+حلل الصورة دي وحدد كل صنف أكل ظاهر فيها.
+
+قواعد مهمة:
+1) استخدم الأسماء المصرية/العربية الدارجة: كشري، محشي، فول مدمس، طعمية، عيش بلدي، شاورما، فراخ مشوية، ملوخية، كبدة اسكندراني، مكرونة بشاميل، بامية، فتة، بسبوسة. متستخدمش أسماء أجنبية غير لو الأكل فعلاً أجنبي.
+2) قدّر وزن كل صنف بالجرام بالعين، قارن بحجم الطبق (عادة 24-27 سم)، الملعقة، أو رغيف العيش البلدي (حوالي 90 جم).
+3) احسب السعرات والبروتين على أساس الوزن اللي قدّرته والطريقة المصرية في الطبخ (الزيت والسمن محسوبين).
+4) افصل كل صنف لوحده (الرز صنف، الفراخ صنف، السلطة صنف).
+5) متحسبش حاجة مش ظاهرة في الصورة.
+
+قيم مرجعية لكل 100 جرام:
+كشري 150 سعرة/5 بروتين · فول 110/7 · طعمية 320/13 · عيش بلدي 250/9 · رز أبيض 130/2.7 · فراخ مشوية 165/31 · شاورما فراخ 200/19 · شاورما لحمة 250/18 · محشي 140/3 · ملوخية 60/3 · مكرونة بشاميل 220/9 · بطاطس محمرة 300/3.5 · سلطة 25/1 · كبدة 230/20 · سمك مشوي 130/26 · لحمة مشوية 250/27.
+
+رجّع JSON بس، من غير أي كلام زيادة.`;
+
+const SCHEMA={type:"OBJECT",properties:{items:{type:"ARRAY",items:{type:"OBJECT",
+  properties:{name:{type:"STRING"},grams:{type:"NUMBER"},kcal:{type:"NUMBER"},protein_g:{type:"NUMBER"}},
+  required:["name","grams","kcal","protein_g"]}}},required:["items"]};
+
+async function callGemini(b64,model,useSchema){
+  const url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent';
+  const body={contents:[{role:'user',parts:[{text:PROMPT},{inline_data:{mime_type:'image/jpeg',data:b64}}]}],
+    generationConfig:{temperature:0.2}};
+  if(useSchema){
+    body.generationConfig.responseMimeType='application/json';
+    body.generationConfig.responseSchema=SCHEMA;
+    if(model.startsWith('gemini-2.5')) body.generationConfig.thinkingConfig={thinkingBudget:0};
+  }
+  const r=await fetch(url,{method:'POST',
+    headers:{'Content-Type':'application/json','x-goog-api-key':S.settings.apiKey.trim()},
+    body:JSON.stringify(body)});
+  if(!r.ok){
+    let msg='';try{msg=(await r.json()).error?.message||'';}catch(e){}
+    const er=new Error(msg||('HTTP '+r.status)); er.status=r.status; throw er;
+  }
+  const j=await r.json();
+  const parts=j?.candidates?.[0]?.content?.parts||[];
+  const txt=parts.map(p=>p.text).filter(Boolean).join('').trim();
+  if(!txt) throw new Error('مجاش رد من الموديل، جرّب تاني.');
+  return txt;
+}
+
+function parseItems(txt){
+  let t=txt.replace(/```json/gi,'').replace(/```/g,'').trim();
+  const a=t.indexOf('{'), b=t.lastIndexOf('}');
+  if(a>-1&&b>a) t=t.slice(a,b+1);
+  const o=JSON.parse(t);
+  const arr=Array.isArray(o)?o:(o.items||[]);
+  return arr.map(x=>{
+    const g=Math.max(1,+x.grams||100), k=Math.max(0,+x.kcal||0), p=Math.max(0,+(x.protein_g??x.protein)||0);
+    return {id:uid(),name:(x.name||'صنف').toString().slice(0,40),grams:g,kcal:k,protein:p,
+            k100:k/g*100,p100:p/g*100};
+  }).filter(i=>i.kcal>0||i.protein>0);
+}
+
+const MODELS=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'];
+let aborted=false;
+
+async function analyze(file){
+  if(!S.settings.apiKey.trim()){
+    toast('ادخل مفتاح Gemini في الإعدادات الأول'); openSettings(); return;
+  }
+  aborted=false;
+  let img;
+  try{ img=await compress(file); }catch(e){ toast(e.message); return; }
+  draftImg=img.dataUrl;
+  $('#loadImg').src=img.dataUrl; $('#resImg').src=img.dataUrl;
+  $('#loadTxt').textContent='بنحلل الصورة…';
+  $('#loadSub').textContent='ثانية واحدة، بنتعرّف على الأكل ونحسب السعرات.';
+  go('scLoad');
+
+  if(!navigator.onLine){
+    toast('التحليل محتاج إنترنت — ضيف الأكل يدوي');
+    draft=[];openManual();return;
+  }
+
+  const order=[S.settings.model,...MODELS.filter(m=>m!==S.settings.model)];
+  let lastErr=null;
+  for(const m of order){
+    for(const schema of [true,false]){
+      if(aborted)return;
+      try{
+        const txt=await callGemini(img.b64,m,schema);
+        if(aborted)return;
+        const items=parseItems(txt);
+        if(!items.length){ toast('مفيش أكل واضح — قرّب الكاميرا أو ضيف يدوي'); draft=[]; openManual(); return; }
+        if(m!==S.settings.model){S.settings.model=m;save();}
+        draft=items; renderRes(); go('scRes'); buzz(25); return;
+      }catch(e){
+        lastErr=e;
+        if(e.status===400&&!schema) break;
+        if(e.status===401||e.status===403){ toast('المفتاح غلط أو متقفل — راجع الإعدادات'); openSettings(); return; }
+        if(e.status===429){ toast('خلصت حصتك المجانية دلوقتي، جرّب بعد شوية'); go('scHome'); return; }
+        if(e.status&&e.status!==400&&e.status!==404&&e.status!==503) break;
+      }
+    }
+  }
+  toast('التحليل فشل: '+((lastErr&&lastErr.message)||'جرّب تاني').slice(0,70));
+  go('scHome');
+}
+
+/* ---------- شاشة النتائج ---------- */
+function renderRes(){
+  $('#resImg').classList.toggle('hidden',!draftImg);
+  if(draftImg)$('#resImg').src=draftImg;
+  $('#resList').innerHTML=draft.map(i=>`<div class="ed" data-id="${i.id}">
+    <div class="top">
+      <input value="${esc(i.name)}" data-f="name" aria-label="اسم الصنف">
+      <button class="del" data-rm="${i.id}" aria-label="حذف">&times;</button>
+    </div>
+    <div class="grid3">
+      <div class="fld"><label>جرام</label><input type="number" inputmode="decimal" value="${R(i.grams)}" data-f="grams"></div>
+      <div class="fld k"><label>سعرة</label><input type="number" inputmode="decimal" value="${R(i.kcal)}" data-f="kcal"></div>
+      <div class="fld p"><label>بروتين</label><input type="number" inputmode="decimal" value="${R(i.protein)}" data-f="protein"></div>
+    </div></div>`).join('')||'<div class="empty">مفيش أصناف — ضيف صنف يدوي.</div>';
+
+  $('#resList').querySelectorAll('.ed').forEach(ed=>{
+    const it=draft.find(x=>x.id===ed.dataset.id);
+    ed.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('input',()=>{
+        const f=inp.dataset.f;
+        if(f==='name'){it.name=inp.value;return;}
+        const v=Math.max(0,parseFloat(inp.value)||0);
+        if(f==='grams'){
+          it.grams=v; it.kcal=it.k100*v/100; it.protein=it.p100*v/100;
+          ed.querySelector('[data-f="kcal"]').value=R(it.kcal);
+          ed.querySelector('[data-f="protein"]').value=R(it.protein);
+        }else if(f==='kcal'){ it.kcal=v; it.k100=it.grams?v/it.grams*100:v; }
+        else { it.protein=v; it.p100=it.grams?v/it.grams*100:v; }
+        sumRes();
+      });
+      inp.addEventListener('focus',()=>inp.select&&inp.select());
+    });
+    ed.querySelector('[data-rm]').onclick=()=>{draft=draft.filter(x=>x.id!==it.id);renderRes();buzz(12);};
+  });
+  sumRes();
+}
+function sumRes(){const t=totals(draft);$('#rCal').textContent=R(t.c);$('#rPro').textContent=R(t.p);}
+
+function saveDraft(){
+  if(!draft.length){toast('مفيش حاجة تتحفظ');return;}
+  const k=today(); S.days[k]=S.days[k]||[];
+  const tm=new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  draft.forEach(i=>S.days[k].push({id:uid(),name:i.name||'صنف',grams:+i.grams||0,
+    kcal:+i.kcal||0,protein:+i.protein||0,time:tm}));
+  save(); const t=totals(draft); draft=[]; draftImg='';
+  renderHome(); go('scHome'); buzz([18,40,18]);
+  toast('اتسجّل ✓ '+R(t.c)+' سعرة و '+R(t.p)+' جم بروتين');
+}
+
+/* ---------- الإضافة اليدوية ---------- */
+let manSel=null;
+function openManual(){manSel=null;$('#manSearch').value='';$('#manPick').classList.add('hidden');
+  $('#btnManAdd').classList.add('hidden');renderChips('');go('scMan');}
+function renderChips(q){
+  const list=FOODS.filter(f=>!q||f[0].includes(q)).slice(0,24);
+  $('#manChips').innerHTML=list.map((f,i)=>`<button class="chip" data-i="${FOODS.indexOf(f)}">${f[0]}</button>`).join('')
+    ||'<div class="hint">مفيش نتيجة — اكتب الاسم وهيتسجل بالقيم اللي تدخلها.</div>';
+  $('#manChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>pickFood(+c.dataset.i));
+}
+function pickFood(i){
+  const f=FOODS[i]; manSel={name:f[0],k100:f[1](https://www.reddit.com/r/libgen/),p100:f[2](https://www.reddit.com/r/YouShouldKnow/comments/15jt8ef/ysk_its_free_to_download_the_entirety_of/)};
+  $('#manName').value=f[0]; $('#manPick').classList.remove('hidden');
+  $('#btnManAdd').classList.remove('hidden'); calcMan(); buzz(10);
+  $('#manGrams').focus();
+}
+function calcMan(){
+  if(!manSel)return;
+  const g=Math.max(0,parseFloat($('#manGrams').value)||0);
+  $('#manCalc').textContent='≈ '+R(manSel.k100*g/100)+' سعرة · '+R(manSel.p100*g/100)+' جم بروتين (تقدير)';
+}
+
+/* ---------- الأيام السابقة ---------- */
+function renderHist(){
+  const out=[],now=new Date(); let sc=0,sp=0,n=0;
+  for(let d=0;d<14;d++){
+    const dt=new Date(now); dt.setDate(now.getDate()-d);
+    const k=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+    const t=totals(S.days[k]); if(!S.days[k]||!S.days[k].length) {out.push({k,t,e:true});continue;}
+    sc+=t.c;sp+=t.p;n++; out.push({k,t,e:false});
+  }
+  const gc=+S.settings.goalCal||2000;
+  $('#histList').innerHTML=out.map(o=>`<div class="day">
+      <span class="dot" style="background:${o.e?'var(--line)':(o.t.c<=gc?'var(--cal)':'var(--danger)')}"></span>
+      <div style="flex:1"><b style="font-size:14.5px">${arDate(o.k)}</b></div>
+      <div style="text-align:left"><b style="color:${o.e?'var(--mut)':'var(--cal)'}">${o.e?'—':R(o.t.c)+' سعرة'}</b>
+      <div class="sub">${o.e?'مفيش تسجيل':R(o.t.p)+' جم بروتين'}</div></div>
+    </div>`).join('');
+  $('#avgCal').textContent=n?R(sc/n)+' سعرة':'—';
+  $('#avgPro').textContent=n?R(sp/n)+' جم':'—';
+}
+
+/* ---------- الإعدادات ---------- */
+function openSettings(){
+  $('#inKey').value=S.settings.apiKey;
+  $('#inModel').value=S.settings.model;
+  $('#inGoalCal').value=S.settings.goalCal;
+  $('#inGoalPro').value=S.settings.goalPro;
+  go('scSet');
+}
+function saveSettings(){
+  S.settings.apiKey=$('#inKey').value.trim();
+  S.settings.model=$('#inModel').value;
+  S.settings.goalCal=Math.max(500,parseInt($('#inGoalCal').value)||2000);
+  S.settings.goalPro=Math.max(10,parseInt($('#inGoalPro').value)||120);
+  save();renderHome();
+}
+
+/* ---------- الأحداث ---------- */
+$('#btnSnap').onclick=()=>{buzz(12);$('#fCam').click();};
+$('#btnGallery').onclick=()=>$('#fGal').click();
+$('#btnManual').onclick=()=>{draft=[];draftImg='';openManual();};
+$('#fCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)analyze(f);};
+$('#fGal').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)analyze(f);};
+$('#btnCancel').onclick=()=>{aborted=true;go('scHome');};
+$('#btnRetry').onclick=()=>$('#fCam').click();
+$('#btnSave').onclick=saveDraft;
+$('#btnAddManual').onclick=openManual;
+$('#btnManBack').onclick=()=>{ draft.length?go('scRes'):go('scHome'); };
+$('#manSearch').oninput=e=>renderChips(e.target.value.trim());
+$('#manGrams').oninput=calcMan;
+$('#manName').oninput=()=>{if(manSel)manSel.name=$('#manName').value;};
+$('#btnManAdd').onclick=()=>{
+  if(!manSel)return;
+  const g=Math.max(1,parseFloat($('#manGrams').value)||100);
+  draft.push({id:uid(),name:$('#manName').value||manSel.name,grams:g,
+    kcal:manSel.k100*g/100,protein:manSel.p100*g/100,k100:manSel.k100,p100:manSel.p100});
+  renderRes();go('scRes');buzz(15);
+};
+$('#btnHist').onclick=()=>{renderHist();go('scHist');};
+$('#btnHistBack').onclick=()=>go('scHome');
+$('#btnSet').onclick=openSettings;
+$('#btnSetBack').onclick=()=>{saveSettings();go('scHome');toast('اتحفظ ✓');};
+['#inKey','#inModel','#inGoalCal','#inGoalPro'].forEach(s=>$(s).addEventListener('change',saveSettings));
+$('#btnShowKey').onclick=()=>{const i=$('#inKey');
+  const h=i.type==='password'; i.type=h?'text':'password'; $('#btnShowKey').textContent=h?'إخفاء':'إظهار';};
+$('#btnTestKey').onclick=async()=>{
+  saveSettings();
+  if(!S.settings.apiKey){toast('اكتب المفتاح الأول');return;}
+  if(!navigator.onLine){toast('مفيش إنترنت');return;}
+  $('#btnTestKey').textContent='بنجرب…';
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models',
+      {headers:{'x-goog-api-key':S.settings.apiKey}});
+    toast(r.ok?'المفتاح شغال ✓':'المفتاح مرفوض ('+r.status+')');
+  }catch(e){toast('فشل الاتصال');}
+  $('#btnTestKey').textContent='اختبار المفتاح';
+};
+$('#btnExport').onclick=()=>{
+  const b=new Blob([JSON.stringify(S.days,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='snap-your-food-'+today()+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+$('#btnWipe').onclick=()=>{
+  if(!confirm('هتمسح كل الأيام والإعدادات. متأكد؟'))return;
+  localStorage.removeItem(KEY);S=load();renderHome();openSettings();toast('اتمسح كل حاجة');
+};
+
+/* تثبيت التطبيق */
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#cardInstall').classList.remove('hidden');});
+$('#btnInstall').onclick=async()=>{
+  if(!deferred){toast('من قايمة المتصفح: إضافة إلى الشاشة الرئيسية');return;}
+  deferred.prompt();await deferred.userChoice;deferred=null;$('#cardInstall').classList.add('hidden');
+};
+window.addEventListener('appinstalled',()=>{deferred=null;$('#cardInstall').classList.add('hidden');toast('اتثبت ✓');});
+
+/* تحديث اليوم لو التطبيق فاضل مفتوح */
+let curDay=today();
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&today()!==curDay){curDay=today();renderHome();}
+});
+
+/* تشغيل */
+renderHome();
+renderChips('');
+if(!S.settings.apiKey) setTimeout(()=>toast('ادخل مفتاح Gemini من الإعدادات ⚙️'),900);
+if(new URLSearchParams(location.search).get('a')==='snap') setTimeout(()=>$('#fCam').click(),400);
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
