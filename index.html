@@ -34,8 +34,6 @@ body{
 button,input,select{font-family:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;border:0;background:none}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
-
-/* header */
 header{
   position:sticky;top:0;z-index:30;background:rgba(14,17,22,.92);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
@@ -48,13 +46,9 @@ header{
   display:grid;place-items:center;flex:none}
 .iconbtn svg{width:20px;height:20px;stroke:var(--txt);fill:none;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round}
-
-/* screens */
 .screen{display:none;padding-top:18px}
 .screen.on{display:block;animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* ring */
 .ringbox{display:flex;flex-direction:column;align-items:center;margin:6px 0 18px}
 .ring{width:210px;height:210px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:15;stroke-linecap:round}
@@ -66,8 +60,6 @@ header{
 .sub{font-size:13px;color:var(--mut);margin-top:2px}
 .left{font-size:13px;font-weight:700;color:var(--cal);margin-top:6px}
 .left.over{color:var(--danger)}
-
-/* protein bar */
 .pbar{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;
   border:1px solid var(--line)}
 .pbar .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
@@ -75,8 +67,6 @@ header{
 .pbar span{font-size:13px;color:var(--mut)}
 .track2{height:9px;background:var(--card2);border-radius:99px;overflow:hidden}
 .fill2{height:100%;background:var(--pro);border-radius:99px;width:0;transition:width .6s}
-
-/* list */
 .secttl{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
 .secttl h2{font-size:15px;font-weight:700;margin:0;color:var(--mut)}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;
@@ -93,8 +83,6 @@ header{
   display:grid;place-items:center;color:var(--mut);font-size:18px;line-height:1}
 .empty{text-align:center;color:var(--mut);padding:34px 20px;background:var(--card);
   border:1px dashed var(--line);border-radius:var(--radius);font-size:14px}
-
-/* bottom bar */
 .bottom{position:fixed;inset:auto 0 0 0;z-index:40;
   background:linear-gradient(to top,var(--bg) 62%,rgba(14,17,22,0));
   padding:22px 16px calc(16px + env(safe-area-inset-bottom))}
@@ -109,8 +97,6 @@ header{
   border:1px solid var(--line);display:grid;place-items:center;flex:none}
 .ghost svg{width:22px;height:22px;stroke:var(--txt);fill:none;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round}
-
-/* generic */
 .btn{display:block;width:100%;height:54px;border-radius:16px;background:var(--cal);
   color:#06231A;font-weight:800;font-size:17px}
 .btn:active{transform:scale(.985)}
@@ -129,8 +115,6 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px;font-weigh
 select.inp{appearance:none}
 .hint{font-size:12.5px;color:var(--mut);margin:7px 2px 0;line-height:1.55}
 .hint a{color:var(--cal)}
-
-/* result editor */
 .ed{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:14px;margin-bottom:11px}
 .ed .top{display:flex;gap:10px;align-items:center;margin-bottom:11px}
@@ -150,18 +134,13 @@ select.inp{appearance:none}
 .tot small{color:var(--mut);font-size:12px}
 .prev{width:100%;height:190px;object-fit:cover;border-radius:var(--radius);
   margin-bottom:14px;background:var(--card2)}
-
-/* loader */
 .load{text-align:center;padding:30px 0}
 .spin{width:46px;height:46px;border:4px solid var(--card2);border-top-color:var(--cal);
   border-radius:50%;margin:0 auto 16px;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-
-/* history */
 .day{display:flex;align-items:center;gap:12px;background:var(--card);
   border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:8px}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-/* toast */
 .toast{position:fixed;left:50%;transform:translate(-50%,120px);
   bottom:calc(112px + env(safe-area-inset-bottom));background:var(--txt);color:#0E1116;
   font-weight:700;font-size:14.5px;padding:12px 20px;border-radius:14px;z-index:90;
@@ -192,7 +171,6 @@ select.inp{appearance:none}
 
 <main class="wrap">
 
-<!-- ===== HOME ===== -->
 <section class="screen on" id="scHome">
   <div class="ringbox">
     <div class="ringwrap">
@@ -218,7 +196,6 @@ select.inp{appearance:none}
   <div id="todayList"></div>
 </section>
 
-<!-- ===== ANALYZING ===== -->
 <section class="screen" id="scLoad">
   <img class="prev" id="loadImg" alt="الصورة">
   <div class="load">
@@ -229,7 +206,6 @@ select.inp{appearance:none}
   <button class="btn sec" id="btnCancel">إلغاء</button>
 </section>
 
-<!-- ===== RESULTS ===== -->
 <section class="screen" id="scRes">
   <img class="prev" id="resImg" alt="صورة الأكل">
   <div class="note">
@@ -246,7 +222,6 @@ select.inp{appearance:none}
   <button class="btn sec" id="btnRetry" style="margin-top:10px">صورة تانية</button>
 </section>
 
-<!-- ===== MANUAL ===== -->
 <section class="screen" id="scMan">
   <div class="card">
     <label for="manSearch">دوّر على الأكل</label>
@@ -264,7 +239,6 @@ select.inp{appearance:none}
   <button class="btn sec" id="btnManBack" style="margin-top:10px">رجوع</button>
 </section>
 
-<!-- ===== HISTORY ===== -->
 <section class="screen" id="scHist">
   <div class="secttl"><h2>آخر ١٤ يوم</h2></div>
   <div id="histList"></div>
@@ -275,7 +249,6 @@ select.inp{appearance:none}
   <button class="btn sec" id="btnHistBack" style="margin-top:12px">رجوع</button>
 </section>
 
-<!-- ===== SETTINGS ===== -->
 <section class="screen" id="scSet">
   <div class="card">
     <label for="inKey">مفتاح Gemini API</label>
@@ -344,12 +317,13 @@ select.inp{appearance:none}
 
 <script>
 'use strict';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const KEY='syf_v1';
-const R=Math.round;
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var KEY='syf_v1';
+var R=Math.round;
 
-/* ---------- جدول الأكل المصري (لكل 100 جرام) ---------- */
-const FOODS=[
+/* جدول الأكل المصري (لكل 100 جرام): الاسم، سعرات، بروتين */
+var FOODS=[
  ['كشري',150,5],['فول مدمس',110,7],['طعمية',320,13],['عيش بلدي',250,9],
  ['رز أبيض',130,2.7],['فراخ مشوية',165,31],['شاورما فراخ',200,19],['شاورما لحمة',250,18],
  ['محشي ورق عنب',150,3],['محشي كرنب',130,3],['ملوخية',60,3],['مكرونة بشاميل',220,9],
@@ -358,45 +332,44 @@ const FOODS=[
  ['شوربة عدس',120,7],['بامية باللحمة',135,9],['فتة لحمة',240,12],['بسبوسة',350,4]
 ];
 
-/* ---------- الحالة ---------- */
-const DEF={settings:{apiKey:'',model:'gemini-2.5-flash',goalCal:2000,goalPro:120},days:{}};
-let S=load(), draft=[], draftImg='';
+var DEF={settings:{apiKey:'',model:'gemini-2.5-flash',goalCal:2000,goalPro:120},days:{}};
+var S=load(), draft=[], draftImg='';
 
 function load(){
-  try{const r=JSON.parse(localStorage.getItem(KEY));
+  try{var r=JSON.parse(localStorage.getItem(KEY));
     if(r&&r.settings) return {settings:Object.assign({},DEF.settings,r.settings),days:r.days||{}};
   }catch(e){}
   return JSON.parse(JSON.stringify(DEF));
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('مساحة التخزين ممتلئة');}}
-function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function arDate(k){const [y,m,d]=k.split('-').map(Number);
-  return new Date(y,m-1,d).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});}
+function pad(n){return String(n).padStart(2,'0');}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function arDate(k){var p=k.split('-').map(Number);
+  return new Date(p[0],p[1](https://github.com/)-1,p[2](https://darkdevill1.github.io/SpotYourFoodv1.1)).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function buzz(ms){if(navigator.vibrate)navigator.vibrate(ms);}
-let tT;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');
-  clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600);}
+var tT;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on');},2600);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
-/* ---------- التنقل ---------- */
 function go(id){
-  $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
-  window.scrollTo({top:0,behavior:'instant'});
+  $$('.screen').forEach(function(s){s.classList.toggle('on',s.id===id);});
+  window.scrollTo(0,0);
   $('.bottom').classList.toggle('hidden',id!=='scHome');
 }
 
-/* ---------- الشاشة الرئيسية ---------- */
-function totals(list){return (list||[]).reduce((a,i)=>({c:a.c+(+i.kcal||0),p:a.p+(+i.protein||0)}),{c:0,p:0});}
+function totals(list){return (list||[]).reduce(function(a,i){return {c:a.c+(+i.kcal||0),p:a.p+(+i.protein||0)};},{c:0,p:0});}
 
 function renderHome(){
-  const list=S.days[today()]||[], t=totals(list);
-  const gc=+S.settings.goalCal||2000, gp=+S.settings.goalPro||120;
+  var list=S.days[today()]||[], t=totals(list);
+  var gc=+S.settings.goalCal||2000, gp=+S.settings.goalPro||120;
   $('#tCal').textContent=R(t.c);
   $('#tGoal').textContent='من '+gc+' سعرة';
-  const left=gc-t.c;
+  var left=gc-t.c;
   $('#tLeft').textContent = left>=0 ? 'فاضل '+R(left)+' سعرة' : 'زيادة '+R(-left)+' سعرة';
   $('#tLeft').classList.toggle('over',left<0);
-  const C=540.4, pct=Math.min(t.c/gc,1);
+  var C=540.4, pct=Math.min(t.c/gc,1);
   $('#ringProg').style.strokeDashoffset=C*(1-pct);
   $('#ringProg').style.stroke = t.c>gc ? 'var(--danger)' : (t.c>gc*0.85 ? 'var(--pro)' : 'var(--cal)');
   $('#tPro').textContent=R(t.p)+' جم بروتين';
@@ -404,37 +377,35 @@ function renderHome(){
   $('#pFill').style.width=Math.min(t.p/gp*100,100)+'%';
   $('#dayDate').textContent=arDate(today());
 
-  const box=$('#todayList');
+  var box=$('#todayList');
   if(!list.length){box.innerHTML='<div class="empty">لسه مسجلتش حاجة النهاردة.<br>دوس «صوّر أكلك» وابدأ.</div>';return;}
-  box.innerHTML=list.map(i=>`<div class="item">
-      <div class="nm"><b>${esc(i.name)}</b><span>${R(i.grams)} جم · ${i.time||''}</span></div>
-      <div class="kc"><b>${R(i.kcal)}</b><i>سعرة</i></div>
-      <div class="kc pr"><b>${R(i.protein)}</b><i>بروتين</i></div>
-      <button class="del" data-del="${i.id}" aria-label="حذف">&times;</button>
-    </div>`).join('');
-  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+  box.innerHTML=list.map(function(i){return '<div class="item">'+
+      '<div class="nm"><b>'+esc(i.name)+'</b><span>'+R(i.grams)+' جم · '+(i.time||'')+'</span></div>'+
+      '<div class="kc"><b>'+R(i.kcal)+'</b><i>سعرة</i></div>'+
+      '<div class="kc pr"><b>'+R(i.protein)+'</b><i>بروتين</i></div>'+
+      '<button class="del" data-del="'+i.id+'" aria-label="حذف">&times;</button>'+
+    '</div>';}).join('');
+  box.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
     if(!confirm('تحذف الصنف ده من يومك؟'))return;
-    S.days[today()]=S.days[today()].filter(x=>x.id!==b.dataset.del);
+    S.days[today()]=S.days[today()].filter(function(x){return x.id!==b.dataset.del;});
     save();renderHome();buzz(15);
-  });
+  };});
 }
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
-/* ---------- ضغط الصورة ---------- */
 function compress(file){
-  return new Promise((res,rej)=>{
-    const fr=new FileReader();
-    fr.onerror=()=>rej(new Error('مش قادر أقرا الصورة'));
-    fr.onload=()=>{
-      const im=new Image();
-      im.onerror=()=>rej(new Error('الصورة تالفة'));
-      im.onload=()=>{
-        const M=1024, sc=Math.min(1,M/Math.max(im.width,im.height));
-        const cv=document.createElement('canvas');
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onerror=function(){rej(new Error('مش قادر أقرا الصورة'));};
+    fr.onload=function(){
+      var im=new Image();
+      im.onerror=function(){rej(new Error('الصورة تالفة'));};
+      im.onload=function(){
+        var M=1024, sc=Math.min(1,M/Math.max(im.width,im.height));
+        var cv=document.createElement('canvas');
         cv.width=Math.round(im.width*sc); cv.height=Math.round(im.height*sc);
         cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-        const url=cv.toDataURL('image/jpeg',0.82);
-        res({dataUrl:url,b64:url.split(',')[1](https://www.reddit.com/r/libgen/)});
+        var url=cv.toDataURL('image/jpeg',0.82);
+        res({dataUrl:url,b64:url.split(',')[1](https://github.com/)});
       };
       im.src=fr.result;
     };
@@ -442,71 +413,75 @@ function compress(file){
   });
 }
 
-/* ---------- برومبت Gemini ---------- */
-const PROMPT=`انت خبير تغذية مصري بتحلل صور الأكل.
-حلل الصورة دي وحدد كل صنف أكل ظاهر فيها.
+var PROMPT=[
+'انت خبير تغذية مصري بتحلل صور الأكل.',
+'حلل الصورة دي وحدد كل صنف أكل ظاهر فيها.',
+'',
+'قواعد مهمة:',
+'1) استخدم الأسماء المصرية/العربية الدارجة: كشري، محشي، فول مدمس، طعمية، عيش بلدي، شاورما، فراخ مشوية، ملوخية، كبدة اسكندراني، مكرونة بشاميل، بامية، فتة، بسبوسة. متستخدمش أسماء أجنبية غير لو الأكل فعلاً أجنبي.',
+'2) قدّر وزن كل صنف بالجرام بالعين، قارن بحجم الطبق (عادة 24-27 سم)، الملعقة، أو رغيف العيش البلدي (حوالي 90 جم).',
+'3) احسب السعرات والبروتين على أساس الوزن اللي قدّرته والطريقة المصرية في الطبخ (الزيت والسمن محسوبين).',
+'4) افصل كل صنف لوحده (الرز صنف، الفراخ صنف، السلطة صنف).',
+'5) متحسبش حاجة مش ظاهرة في الصورة.',
+'',
+'قيم مرجعية لكل 100 جرام:',
+'كشري 150 سعرة/5 بروتين · فول 110/7 · طعمية 320/13 · عيش بلدي 250/9 · رز أبيض 130/2.7 · فراخ مشوية 165/31 · شاورما فراخ 200/19 · شاورما لحمة 250/18 · محشي 140/3 · ملوخية 60/3 · مكرونة بشاميل 220/9 · بطاطس محمرة 300/3.5 · سلطة 25/1 · كبدة 230/20 · سمك مشوي 130/26 · لحمة مشوية 250/27.',
+'',
+'رجّع JSON بس بالشكل ده، من غير أي كلام زيادة:',
+'{"items":[{"name":"اسم الصنف","grams":0,"kcal":0,"protein_g":0}]}'
+].join('\n');
 
-قواعد مهمة:
-1) استخدم الأسماء المصرية/العربية الدارجة: كشري، محشي، فول مدمس، طعمية، عيش بلدي، شاورما، فراخ مشوية، ملوخية، كبدة اسكندراني، مكرونة بشاميل، بامية، فتة، بسبوسة. متستخدمش أسماء أجنبية غير لو الأكل فعلاً أجنبي.
-2) قدّر وزن كل صنف بالجرام بالعين، قارن بحجم الطبق (عادة 24-27 سم)، الملعقة، أو رغيف العيش البلدي (حوالي 90 جم).
-3) احسب السعرات والبروتين على أساس الوزن اللي قدّرته والطريقة المصرية في الطبخ (الزيت والسمن محسوبين).
-4) افصل كل صنف لوحده (الرز صنف، الفراخ صنف، السلطة صنف).
-5) متحسبش حاجة مش ظاهرة في الصورة.
-
-قيم مرجعية لكل 100 جرام:
-كشري 150 سعرة/5 بروتين · فول 110/7 · طعمية 320/13 · عيش بلدي 250/9 · رز أبيض 130/2.7 · فراخ مشوية 165/31 · شاورما فراخ 200/19 · شاورما لحمة 250/18 · محشي 140/3 · ملوخية 60/3 · مكرونة بشاميل 220/9 · بطاطس محمرة 300/3.5 · سلطة 25/1 · كبدة 230/20 · سمك مشوي 130/26 · لحمة مشوية 250/27.
-
-رجّع JSON بس، من غير أي كلام زيادة.`;
-
-const SCHEMA={type:"OBJECT",properties:{items:{type:"ARRAY",items:{type:"OBJECT",
+var SCHEMA={type:"OBJECT",properties:{items:{type:"ARRAY",items:{type:"OBJECT",
   properties:{name:{type:"STRING"},grams:{type:"NUMBER"},kcal:{type:"NUMBER"},protein_g:{type:"NUMBER"}},
   required:["name","grams","kcal","protein_g"]}}},required:["items"]};
 
 async function callGemini(b64,model,useSchema){
-  const url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent';
-  const body={contents:[{role:'user',parts:[{text:PROMPT},{inline_data:{mime_type:'image/jpeg',data:b64}}]}],
+  var url='https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent';
+  var body={contents:[{role:'user',parts:[{text:PROMPT},{inline_data:{mime_type:'image/jpeg',data:b64}}]}],
     generationConfig:{temperature:0.2}};
   if(useSchema){
     body.generationConfig.responseMimeType='application/json';
     body.generationConfig.responseSchema=SCHEMA;
-    if(model.startsWith('gemini-2.5')) body.generationConfig.thinkingConfig={thinkingBudget:0};
+    if(model.indexOf('gemini-2.5')===0) body.generationConfig.thinkingConfig={thinkingBudget:0};
   }
-  const r=await fetch(url,{method:'POST',
+  var r=await fetch(url,{method:'POST',
     headers:{'Content-Type':'application/json','x-goog-api-key':S.settings.apiKey.trim()},
     body:JSON.stringify(body)});
   if(!r.ok){
-    let msg='';try{msg=(await r.json()).error?.message||'';}catch(e){}
-    const er=new Error(msg||('HTTP '+r.status)); er.status=r.status; throw er;
+    var msg='';try{var j0=await r.json();msg=(j0.error&&j0.error.message)||'';}catch(e){}
+    var er=new Error(msg||('HTTP '+r.status)); er.status=r.status; throw er;
   }
-  const j=await r.json();
-  const parts=j?.candidates?.[0]?.content?.parts||[];
-  const txt=parts.map(p=>p.text).filter(Boolean).join('').trim();
+  var j=await r.json();
+  var parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
+  var txt=parts.map(function(p){return p.text;}).filter(Boolean).join('').trim();
   if(!txt) throw new Error('مجاش رد من الموديل، جرّب تاني.');
   return txt;
 }
 
 function parseItems(txt){
-  let t=txt.replace(/```json/gi,'').replace(/```/g,'').trim();
-  const a=t.indexOf('{'), b=t.lastIndexOf('}');
+  var fence=String.fromCharCode(96,96,96);
+  var t=txt.split(fence+'json').join('').split(fence).join('').trim();
+  var a=t.indexOf('{'), b=t.lastIndexOf('}');
   if(a>-1&&b>a) t=t.slice(a,b+1);
-  const o=JSON.parse(t);
-  const arr=Array.isArray(o)?o:(o.items||[]);
-  return arr.map(x=>{
-    const g=Math.max(1,+x.grams||100), k=Math.max(0,+x.kcal||0), p=Math.max(0,+(x.protein_g??x.protein)||0);
+  var o=JSON.parse(t);
+  var arr=Array.isArray(o)?o:(o.items||[]);
+  return arr.map(function(x){
+    var g=Math.max(1,+x.grams||100), k=Math.max(0,+x.kcal||0);
+    var p=Math.max(0,+(x.protein_g!=null?x.protein_g:x.protein)||0);
     return {id:uid(),name:(x.name||'صنف').toString().slice(0,40),grams:g,kcal:k,protein:p,
             k100:k/g*100,p100:p/g*100};
-  }).filter(i=>i.kcal>0||i.protein>0);
+  }).filter(function(i){return i.kcal>0||i.protein>0;});
 }
 
-const MODELS=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'];
-let aborted=false;
+var MODELS=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'];
+var aborted=false;
 
 async function analyze(file){
   if(!S.settings.apiKey.trim()){
     toast('ادخل مفتاح Gemini في الإعدادات الأول'); openSettings(); return;
   }
   aborted=false;
-  let img;
+  var img;
   try{ img=await compress(file); }catch(e){ toast(e.message); return; }
   draftImg=img.dataUrl;
   $('#loadImg').src=img.dataUrl; $('#resImg').src=img.dataUrl;
@@ -519,23 +494,26 @@ async function analyze(file){
     draft=[];openManual();return;
   }
 
-  const order=[S.settings.model,...MODELS.filter(m=>m!==S.settings.model)];
-  let lastErr=null;
-  for(const m of order){
-    for(const schema of [true,false]){
+  var order=[S.settings.model].concat(MODELS.filter(function(m){return m!==S.settings.model;}));
+  var lastErr=null;
+  for(var mi=0;mi<order.length;mi++){
+    var m=order[mi];
+    var modes=[true,false];
+    for(var si=0;si<modes.length;si++){
+      var schema=modes[si];
       if(aborted)return;
       try{
-        const txt=await callGemini(img.b64,m,schema);
+        var txt=await callGemini(img.b64,m,schema);
         if(aborted)return;
-        const items=parseItems(txt);
+        var items=parseItems(txt);
         if(!items.length){ toast('مفيش أكل واضح — قرّب الكاميرا أو ضيف يدوي'); draft=[]; openManual(); return; }
         if(m!==S.settings.model){S.settings.model=m;save();}
         draft=items; renderRes(); go('scRes'); buzz(25); return;
       }catch(e){
         lastErr=e;
-        if(e.status===400&&!schema) break;
         if(e.status===401||e.status===403){ toast('المفتاح غلط أو متقفل — راجع الإعدادات'); openSettings(); return; }
         if(e.status===429){ toast('خلصت حصتك المجانية دلوقتي، جرّب بعد شوية'); go('scHome'); return; }
+        if(e.status===400&&!schema) break;
         if(e.status&&e.status!==400&&e.status!==404&&e.status!==503) break;
       }
     }
@@ -544,28 +522,27 @@ async function analyze(file){
   go('scHome');
 }
 
-/* ---------- شاشة النتائج ---------- */
 function renderRes(){
   $('#resImg').classList.toggle('hidden',!draftImg);
   if(draftImg)$('#resImg').src=draftImg;
-  $('#resList').innerHTML=draft.map(i=>`<div class="ed" data-id="${i.id}">
-    <div class="top">
-      <input value="${esc(i.name)}" data-f="name" aria-label="اسم الصنف">
-      <button class="del" data-rm="${i.id}" aria-label="حذف">&times;</button>
-    </div>
-    <div class="grid3">
-      <div class="fld"><label>جرام</label><input type="number" inputmode="decimal" value="${R(i.grams)}" data-f="grams"></div>
-      <div class="fld k"><label>سعرة</label><input type="number" inputmode="decimal" value="${R(i.kcal)}" data-f="kcal"></div>
-      <div class="fld p"><label>بروتين</label><input type="number" inputmode="decimal" value="${R(i.protein)}" data-f="protein"></div>
-    </div></div>`).join('')||'<div class="empty">مفيش أصناف — ضيف صنف يدوي.</div>';
+  $('#resList').innerHTML=draft.map(function(i){return '<div class="ed" data-id="'+i.id+'">'+
+    '<div class="top">'+
+      '<input value="'+esc(i.name)+'" data-f="name" aria-label="اسم الصنف">'+
+      '<button class="del" data-rm="'+i.id+'" aria-label="حذف">&times;</button>'+
+    '</div>'+
+    '<div class="grid3">'+
+      '<div class="fld"><label>جرام</label><input type="number" inputmode="decimal" value="'+R(i.grams)+'" data-f="grams"></div>'+
+      '<div class="fld k"><label>سعرة</label><input type="number" inputmode="decimal" value="'+R(i.kcal)+'" data-f="kcal"></div>'+
+      '<div class="fld p"><label>بروتين</label><input type="number" inputmode="decimal" value="'+R(i.protein)+'" data-f="protein"></div>'+
+    '</div></div>';}).join('')||'<div class="empty">مفيش أصناف — ضيف صنف يدوي.</div>';
 
-  $('#resList').querySelectorAll('.ed').forEach(ed=>{
-    const it=draft.find(x=>x.id===ed.dataset.id);
-    ed.querySelectorAll('input').forEach(inp=>{
-      inp.addEventListener('input',()=>{
-        const f=inp.dataset.f;
+  $('#resList').querySelectorAll('.ed').forEach(function(ed){
+    var it=draft.find(function(x){return x.id===ed.dataset.id;});
+    ed.querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('input',function(){
+        var f=inp.dataset.f;
         if(f==='name'){it.name=inp.value;return;}
-        const v=Math.max(0,parseFloat(inp.value)||0);
+        var v=Math.max(0,parseFloat(inp.value)||0);
         if(f==='grams'){
           it.grams=v; it.kcal=it.k100*v/100; it.protein=it.p100*v/100;
           ed.querySelector('[data-f="kcal"]').value=R(it.kcal);
@@ -574,68 +551,66 @@ function renderRes(){
         else { it.protein=v; it.p100=it.grams?v/it.grams*100:v; }
         sumRes();
       });
-      inp.addEventListener('focus',()=>inp.select&&inp.select());
+      inp.addEventListener('focus',function(){if(inp.select)inp.select();});
     });
-    ed.querySelector('[data-rm]').onclick=()=>{draft=draft.filter(x=>x.id!==it.id);renderRes();buzz(12);};
+    ed.querySelector('[data-rm]').onclick=function(){draft=draft.filter(function(x){return x.id!==it.id;});renderRes();buzz(12);};
   });
   sumRes();
 }
-function sumRes(){const t=totals(draft);$('#rCal').textContent=R(t.c);$('#rPro').textContent=R(t.p);}
+function sumRes(){var t=totals(draft);$('#rCal').textContent=R(t.c);$('#rPro').textContent=R(t.p);}
 
 function saveDraft(){
   if(!draft.length){toast('مفيش حاجة تتحفظ');return;}
-  const k=today(); S.days[k]=S.days[k]||[];
-  const tm=new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
-  draft.forEach(i=>S.days[k].push({id:uid(),name:i.name||'صنف',grams:+i.grams||0,
-    kcal:+i.kcal||0,protein:+i.protein||0,time:tm}));
-  save(); const t=totals(draft); draft=[]; draftImg='';
+  var k=today(); S.days[k]=S.days[k]||[];
+  var tm=new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  draft.forEach(function(i){S.days[k].push({id:uid(),name:i.name||'صنف',grams:+i.grams||0,
+    kcal:+i.kcal||0,protein:+i.protein||0,time:tm});});
+  save(); var t=totals(draft); draft=[]; draftImg='';
   renderHome(); go('scHome'); buzz([18,40,18]);
   toast('اتسجّل ✓ '+R(t.c)+' سعرة و '+R(t.p)+' جم بروتين');
 }
 
-/* ---------- الإضافة اليدوية ---------- */
-let manSel=null;
+var manSel=null;
 function openManual(){manSel=null;$('#manSearch').value='';$('#manPick').classList.add('hidden');
   $('#btnManAdd').classList.add('hidden');renderChips('');go('scMan');}
 function renderChips(q){
-  const list=FOODS.filter(f=>!q||f[0].includes(q)).slice(0,24);
-  $('#manChips').innerHTML=list.map((f,i)=>`<button class="chip" data-i="${FOODS.indexOf(f)}">${f[0]}</button>`).join('')
-    ||'<div class="hint">مفيش نتيجة — اكتب الاسم وهيتسجل بالقيم اللي تدخلها.</div>';
-  $('#manChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>pickFood(+c.dataset.i));
+  var list=FOODS.filter(function(f){return !q||f[0].indexOf(q)>-1;}).slice(0,24);
+  $('#manChips').innerHTML=list.map(function(f){return '<button class="chip" data-i="'+FOODS.indexOf(f)+'">'+f[0]+'</button>';}).join('')
+    ||'<div class="hint">مفيش نتيجة — جرّب اسم تاني.</div>';
+  $('#manChips').querySelectorAll('.chip').forEach(function(c){c.onclick=function(){pickFood(+c.dataset.i);};});
 }
 function pickFood(i){
-  const f=FOODS[i]; manSel={name:f[0],k100:f[1](https://www.reddit.com/r/libgen/),p100:f[2](https://www.reddit.com/r/YouShouldKnow/comments/15jt8ef/ysk_its_free_to_download_the_entirety_of/)};
+  var f=FOODS[i]; manSel={name:f[0],k100:f[1](https://github.com/),p100:f[2](https://darkdevill1.github.io/SpotYourFoodv1.1)};
   $('#manName').value=f[0]; $('#manPick').classList.remove('hidden');
   $('#btnManAdd').classList.remove('hidden'); calcMan(); buzz(10);
   $('#manGrams').focus();
 }
 function calcMan(){
   if(!manSel)return;
-  const g=Math.max(0,parseFloat($('#manGrams').value)||0);
+  var g=Math.max(0,parseFloat($('#manGrams').value)||0);
   $('#manCalc').textContent='≈ '+R(manSel.k100*g/100)+' سعرة · '+R(manSel.p100*g/100)+' جم بروتين (تقدير)';
 }
 
-/* ---------- الأيام السابقة ---------- */
 function renderHist(){
-  const out=[],now=new Date(); let sc=0,sp=0,n=0;
-  for(let d=0;d<14;d++){
-    const dt=new Date(now); dt.setDate(now.getDate()-d);
-    const k=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
-    const t=totals(S.days[k]); if(!S.days[k]||!S.days[k].length) {out.push({k,t,e:true});continue;}
-    sc+=t.c;sp+=t.p;n++; out.push({k,t,e:false});
+  var out=[],now=new Date(),sc=0,sp=0,n=0;
+  for(var d=0;d<14;d++){
+    var dt=new Date(now); dt.setDate(now.getDate()-d);
+    var k=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate());
+    var t=totals(S.days[k]);
+    if(!S.days[k]||!S.days[k].length){out.push({k:k,t:t,e:true});continue;}
+    sc+=t.c;sp+=t.p;n++; out.push({k:k,t:t,e:false});
   }
-  const gc=+S.settings.goalCal||2000;
-  $('#histList').innerHTML=out.map(o=>`<div class="day">
-      <span class="dot" style="background:${o.e?'var(--line)':(o.t.c<=gc?'var(--cal)':'var(--danger)')}"></span>
-      <div style="flex:1"><b style="font-size:14.5px">${arDate(o.k)}</b></div>
-      <div style="text-align:left"><b style="color:${o.e?'var(--mut)':'var(--cal)'}">${o.e?'—':R(o.t.c)+' سعرة'}</b>
-      <div class="sub">${o.e?'مفيش تسجيل':R(o.t.p)+' جم بروتين'}</div></div>
-    </div>`).join('');
+  var gc=+S.settings.goalCal||2000;
+  $('#histList').innerHTML=out.map(function(o){return '<div class="day">'+
+      '<span class="dot" style="background:'+(o.e?'var(--line)':(o.t.c<=gc?'var(--cal)':'var(--danger)'))+'"></span>'+
+      '<div style="flex:1"><b style="font-size:14.5px">'+arDate(o.k)+'</b></div>'+
+      '<div style="text-align:left"><b style="color:'+(o.e?'var(--mut)':'var(--cal)')+'">'+(o.e?'—':R(o.t.c)+' سعرة')+'</b>'+
+      '<div class="sub">'+(o.e?'مفيش تسجيل':R(o.t.p)+' جم بروتين')+'</div></div>'+
+    '</div>';}).join('');
   $('#avgCal').textContent=n?R(sc/n)+' سعرة':'—';
   $('#avgPro').textContent=n?R(sp/n)+' جم':'—';
 }
 
-/* ---------- الإعدادات ---------- */
 function openSettings(){
   $('#inKey').value=S.settings.apiKey;
   $('#inModel').value=S.settings.model;
@@ -651,80 +626,76 @@ function saveSettings(){
   save();renderHome();
 }
 
-/* ---------- الأحداث ---------- */
-$('#btnSnap').onclick=()=>{buzz(12);$('#fCam').click();};
-$('#btnGallery').onclick=()=>$('#fGal').click();
-$('#btnManual').onclick=()=>{draft=[];draftImg='';openManual();};
-$('#fCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)analyze(f);};
-$('#fGal').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)analyze(f);};
-$('#btnCancel').onclick=()=>{aborted=true;go('scHome');};
-$('#btnRetry').onclick=()=>$('#fCam').click();
+$('#btnSnap').onclick=function(){buzz(12);$('#fCam').click();};
+$('#btnGallery').onclick=function(){$('#fGal').click();};
+$('#btnManual').onclick=function(){draft=[];draftImg='';openManual();};
+$('#fCam').onchange=function(e){var f=e.target.files[0];e.target.value='';if(f)analyze(f);};
+$('#fGal').onchange=function(e){var f=e.target.files[0];e.target.value='';if(f)analyze(f);};
+$('#btnCancel').onclick=function(){aborted=true;go('scHome');};
+$('#btnRetry').onclick=function(){$('#fCam').click();};
 $('#btnSave').onclick=saveDraft;
 $('#btnAddManual').onclick=openManual;
-$('#btnManBack').onclick=()=>{ draft.length?go('scRes'):go('scHome'); };
-$('#manSearch').oninput=e=>renderChips(e.target.value.trim());
+$('#btnManBack').onclick=function(){ if(draft.length)go('scRes');else go('scHome'); };
+$('#manSearch').oninput=function(e){renderChips(e.target.value.trim());};
 $('#manGrams').oninput=calcMan;
-$('#manName').oninput=()=>{if(manSel)manSel.name=$('#manName').value;};
-$('#btnManAdd').onclick=()=>{
+$('#manName').oninput=function(){if(manSel)manSel.name=$('#manName').value;};
+$('#btnManAdd').onclick=function(){
   if(!manSel)return;
-  const g=Math.max(1,parseFloat($('#manGrams').value)||100);
+  var g=Math.max(1,parseFloat($('#manGrams').value)||100);
   draft.push({id:uid(),name:$('#manName').value||manSel.name,grams:g,
     kcal:manSel.k100*g/100,protein:manSel.p100*g/100,k100:manSel.k100,p100:manSel.p100});
   renderRes();go('scRes');buzz(15);
 };
-$('#btnHist').onclick=()=>{renderHist();go('scHist');};
-$('#btnHistBack').onclick=()=>go('scHome');
+$('#btnHist').onclick=function(){renderHist();go('scHist');};
+$('#btnHistBack').onclick=function(){go('scHome');};
 $('#btnSet').onclick=openSettings;
-$('#btnSetBack').onclick=()=>{saveSettings();go('scHome');toast('اتحفظ ✓');};
-['#inKey','#inModel','#inGoalCal','#inGoalPro'].forEach(s=>$(s).addEventListener('change',saveSettings));
-$('#btnShowKey').onclick=()=>{const i=$('#inKey');
-  const h=i.type==='password'; i.type=h?'text':'password'; $('#btnShowKey').textContent=h?'إخفاء':'إظهار';};
-$('#btnTestKey').onclick=async()=>{
+$('#btnSetBack').onclick=function(){saveSettings();go('scHome');toast('اتحفظ ✓');};
+['#inKey','#inModel','#inGoalCal','#inGoalPro'].forEach(function(s){$(s).addEventListener('change',saveSettings);});
+$('#btnShowKey').onclick=function(){var i=$('#inKey');
+  var h=i.type==='password'; i.type=h?'text':'password'; $('#btnShowKey').textContent=h?'إخفاء':'إظهار';};
+$('#btnTestKey').onclick=async function(){
   saveSettings();
   if(!S.settings.apiKey){toast('اكتب المفتاح الأول');return;}
   if(!navigator.onLine){toast('مفيش إنترنت');return;}
   $('#btnTestKey').textContent='بنجرب…';
   try{
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models',
+    var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models',
       {headers:{'x-goog-api-key':S.settings.apiKey}});
     toast(r.ok?'المفتاح شغال ✓':'المفتاح مرفوض ('+r.status+')');
   }catch(e){toast('فشل الاتصال');}
   $('#btnTestKey').textContent='اختبار المفتاح';
 };
-$('#btnExport').onclick=()=>{
-  const b=new Blob([JSON.stringify(S.days,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+$('#btnExport').onclick=function(){
+  var b=new Blob([JSON.stringify(S.days,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);
   a.download='snap-your-food-'+today()+'.json';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
 };
-$('#btnWipe').onclick=()=>{
+$('#btnWipe').onclick=function(){
   if(!confirm('هتمسح كل الأيام والإعدادات. متأكد؟'))return;
   localStorage.removeItem(KEY);S=load();renderHome();openSettings();toast('اتمسح كل حاجة');
 };
 
-/* تثبيت التطبيق */
-let deferred=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#cardInstall').classList.remove('hidden');});
-$('#btnInstall').onclick=async()=>{
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('#cardInstall').classList.remove('hidden');});
+$('#btnInstall').onclick=async function(){
   if(!deferred){toast('من قايمة المتصفح: إضافة إلى الشاشة الرئيسية');return;}
   deferred.prompt();await deferred.userChoice;deferred=null;$('#cardInstall').classList.add('hidden');
 };
-window.addEventListener('appinstalled',()=>{deferred=null;$('#cardInstall').classList.add('hidden');toast('اتثبت ✓');});
+window.addEventListener('appinstalled',function(){deferred=null;$('#cardInstall').classList.add('hidden');toast('اتثبت ✓');});
 
-/* تحديث اليوم لو التطبيق فاضل مفتوح */
-let curDay=today();
-document.addEventListener('visibilitychange',()=>{
+var curDay=today();
+document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='visible'&&today()!==curDay){curDay=today();renderHome();}
 });
 
-/* تشغيل */
 renderHome();
 renderChips('');
-if(!S.settings.apiKey) setTimeout(()=>toast('ادخل مفتاح Gemini من الإعدادات ⚙️'),900);
-if(new URLSearchParams(location.search).get('a')==='snap') setTimeout(()=>$('#fCam').click(),400);
+if(!S.settings.apiKey) setTimeout(function(){toast('ادخل مفتاح Gemini من الإعدادات ⚙️');},900);
+if(new URLSearchParams(location.search).get('a')==='snap') setTimeout(function(){$('#fCam').click();},400);
 
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
 }
 </script>
 </body>
