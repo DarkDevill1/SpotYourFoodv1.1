@@ -1,5 +1,5 @@
 /* صوّر أكلك — service worker: offline shell */
-const CACHE = 'syf-v1';
+const CACHE = 'syf-v2';
 const CORE = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
